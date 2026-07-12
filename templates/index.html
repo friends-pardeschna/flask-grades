@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}רשימת תלמידים{% endblock %}
+{% block content %}
+    <div class="summary">
+        <p>סה"כ תלמידים: <strong>{{ students|length }}</strong></p>
+        <p>ממוצע כיתתי: <strong>{{ class_avg }}</strong></p>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>מס'</th>
+                <th>שם התלמיד</th>
+                <th>כיתה</th>
+                <th>מבחן 1</th>
+                <th>מבחן 2</th>
+                <th>מטלת חקר 1</th>
+                <th>מטלת חקר 2</th>
+                <th>ממוצע משוקלל</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in students %}
+            <tr>
+                <td>{{ s.id }}</td>
+                <td><a href="{{ url_for('student_detail', tz=s.tz) }}">{{ s.name }}</a></td>
+                <td>{{ s.shhava }}{{ s.kita }}</td>
+                <td>{{ s.test1 if s.test1 is not none else '-' }}</td>
+                <td>{{ s.test2 if s.test2 is not none else '-' }}</td>
+                <td>{{ s.task1 if s.task1 is not none else '-' }}</td>
+                <td>{{ s.task2 if s.task2 is not none else '-' }}</td>
+                <td class="avg">{{ s.avg }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

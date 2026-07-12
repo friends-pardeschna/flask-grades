@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ student.name }}{% endblock %}
+{% block content %}
+    <a href="{{ url_for('index') }}" class="back-link">&larr; חזרה לרשימה</a>
+    <div class="card">
+        <h2>{{ student.name }}</h2>
+        <ul class="details">
+            <li><span>ת.ז.:</span> {{ student.tz }}</li>
+            <li><span>שכבה/כיתה:</span> {{ student.shhava }}{{ student.kita }}</li>
+            <li><span>מבחן 1:</span> {{ student.test1 if student.test1 is not none else 'חסר' }}</li>
+            <li><span>מבחן 2:</span> {{ student.test2 if student.test2 is not none else 'חסר' }}</li>
+            <li><span>מטלת חקר 1:</span> {{ student.task1 if student.task1 is not none else 'חסר' }}</li>
+            <li><span>מטלת חקר 2:</span> {{ student.task2 if student.task2 is not none else 'חסר' }}</li>
+            <li class="avg-row"><span>ממוצע משוקלל:</span> {{ student.avg }}</li>
+        </ul>
+    </div>
+{% endblock %}
